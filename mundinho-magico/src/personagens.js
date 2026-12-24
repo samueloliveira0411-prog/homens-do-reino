@@ -37,7 +37,7 @@
       traco: 'Azul, com ilhas verdes e uma nuvenzinha', gesto: 'Balanço de abraço' },
     { id: 'marte', nome: 'Marte', cores: ['#FFC0A0', '#F4694B', '#B23A32'], raio: 60,
       traco: 'Vermelho, com um gorrinho de gelo', gesto: 'Batidinha no ritmo' },
-    { id: 'jupiter', nome: 'Júpiter', cores: ['#FFF0DA', '#E8B98A', '#B57A55'], raio: 112,
+    { id: 'jupiter', nome: 'Júpiter', cores: ['#FFF6E4', '#FFC681', '#DE8A46'], raio: 112,
       traco: 'O maior, com listras e uma mancha rosada', gesto: 'Gingado lento' },
     { id: 'saturno', nome: 'Saturno', cores: ['#FFF4BF', '#F2CB62', '#C28F34'], raio: 86,
       traco: 'Dourado, com um grande anel', gesto: 'Bambolê com o anel' },
@@ -178,8 +178,20 @@
     );
   }
 
+  function braco(ox, oy, mx, my, cor, borda, w = 24) {
+    const d = `M${n(ox)} ${n(oy)} Q${n((ox + mx) / 2)} ${n((oy + my) / 2 + 14)} ${n(mx)} ${n(my)}`;
+    return `<path d="${d}" fill="none" stroke="${borda}" stroke-width="${w + 10}" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round"/>`;
+  }
+
   function luna(o = {}) {
-    const { brilho = 0.5, touca = 0 } = o;
+    const { brilho = 0.5, touca = 0, esfregar = 0, espreguicar = 0 } = o;
+    const mao = (rx, ry, ex, ey, sx, sy, vai) =>
+      [rx + (ex - rx) * esfregar + (sx - rx) * espreguicar + vai, ry + (ey - ry) * esfregar + (sy - ry) * espreguicar];
+    const vai = Math.sin((o.fase || 0) * 7) * 9 * esfregar;
+    const me = mao(-200, 70, -148, -14, -240, -110, vai);
+    const md = mao(-40, 72, -66, -22, 20, -80, -vai);
+    const bracos = braco(-160, 40, me[0], me[1], '#FFEFA0', '#D5AB45') + braco(-62, 46, md[0], md[1], '#FFEFA0', '#D5AB45');
     const toucaSVG = touca > 0
       ? `<g opacity="${n(touca)}"><path d="M-70 -152 C-30 -236 92 -232 132 -96 C96 -140 60 -156 44 -140Z" fill="#8E7CE8" stroke="#55449E" stroke-width="7" stroke-linejoin="round"/>` +
         `<circle cx="134" cy="-90" r="24" fill="#fff" stroke="#55449E" stroke-width="6"/>` +
@@ -190,7 +202,7 @@
       `<path d="M70 -172 C-62 -212 -190 -110 -184 14 C-178 138 -60 212 66 184 C110 174 146 152 166 124 C160 112 140 118 112 120 C20 126 -34 70 -38 0 C-42 -72 2 -122 66 -138 C96 -146 96 -164 70 -172Z" fill="url(#g-luna)" stroke="#D5AB45" stroke-width="8" stroke-linejoin="round"/>` +
       `<circle cx="-118" cy="82" r="15" fill="#EBC766" opacity=".55"/><circle cx="-30" cy="160" r="10" fill="#EBC766" opacity=".55"/>` +
       `<g transform="translate(-106 -30) rotate(-6)">${rosto({ sep: 34, raioOlho: 21, cilios: true, corPalpebra: '#FFEFA0', ...o })}</g>` +
-      toucaSVG
+      toucaSVG + bracos
     );
   }
 
@@ -204,7 +216,7 @@
       case 'venus': return linha('M-86 -42 Q-40 -84 10 -62 T80 -52', '#FFF2D8', 14, 0.8) + linha('M-80 58 Q-30 84 20 68 T84 50', '#FFF2D8', 11, 0.7);
       case 'terra': return `<g transform="scale(${r / 100})" fill="#5FCB6A"><path d="M-92 -30 C-70 -78 -30 -92 2 -80 C-8 -58 -40 -66 -44 -44 C-50 -22 -76 -36 -92 -30Z"/><path d="M28 62 C52 40 88 30 92 24 C88 60 62 84 34 90 C42 76 20 74 28 62Z"/></g>` + elipse(0.5, -0.62, 0.26, 0.11, '#fff', 0.9) + elipse(0.66, -0.56, 0.18, 0.09, '#fff', 0.9);
       case 'marte': return `<path d="M${-0.58 * r} ${-0.8 * r} Q0 ${-1.22 * r} ${0.58 * r} ${-0.8 * r} Q${0.3 * r} ${-0.62 * r} 0 ${-0.74 * r} Q${-0.3 * r} ${-0.6 * r} ${-0.58 * r} ${-0.8 * r}Z" fill="#fff"/>` + elipse(0.62, 0.46, 0.14, 0.11, '#B23A32', 0.6);
-      case 'jupiter': return linha('M-82 -54 Q0 -34 82 -54', '#C98B62', 16, 0.85) + linha('M-92 -76 Q0 -60 92 -76', '#FFF4E4', 9, 0.9) + linha('M-92 62 Q0 86 92 62', '#C98B62', 18, 0.85) + elipse(0.52, 0.5, 0.17, 0.11, '#E8707A', 0.9);
+      case 'jupiter': return linha('M-82 -54 Q0 -34 82 -54', '#EC9A52', 16, 0.85) + linha('M-92 -76 Q0 -60 92 -76', '#FFF4E4', 9, 0.9) + linha('M-92 62 Q0 86 92 62', '#EC9A52', 18, 0.85) + elipse(0.52, 0.5, 0.17, 0.11, '#E8707A', 0.9);
       case 'saturno': return linha('M-84 -52 Q0 -34 84 -52', '#D9A848', 14, 0.7) + linha('M-92 -28 Q0 -12 92 -28', '#FFF1BA', 8, 0.7);
       case 'urano': return linha('M-70 -62 Q0 -76 70 -62', '#fff', 10, 0.6);
       case 'netuno': return linha('M-84 -48 q22 -20 44 0 t44 0 t44 0 t34 -4', '#C5D2FF', 9, 0.75) + linha('M-70 70 q20 -16 40 0 t40 0 t40 0', '#C5D2FF', 8, 0.6);
@@ -226,6 +238,11 @@
       atras += meia(1);
       frente += meia(0);
     }
+    if (id === 'venus' || id === 'terra') {
+      const { bracoE = 0, bracoD = 0 } = o;
+      const lado = (l, a) => braco(l * r * 0.9, r * 0.2, l * r * (1.34 - 0.1 * a), r * (0.45 - 0.85 * a), p.cores[1], p.cores[2], r * 0.17);
+      atras += lado(-1, bracoE) + lado(1, bracoD);
+    }
     return (
       atras +
       `<circle r="${r}" fill="url(#g-${id})"/>` +
@@ -237,5 +254,5 @@
     );
   }
 
-  Object.assign(MM, { COR, PLANETAS, defs, rosto, lili, foguete, luna, planeta });
+  Object.assign(MM, { COR, PLANETAS, defs, rosto, caminhoEstrela, braco, lili, foguete, luna, planeta });
 })(typeof window !== 'undefined' ? window : globalThis);

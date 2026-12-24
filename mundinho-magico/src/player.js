@@ -9,9 +9,9 @@
 
   function mostrar(v) {
     t = v;
-    quadro.innerHTML = MM.desenharDemo(t);
+    quadro.innerHTML = MM.desenharClipe(t);
     $('barra').value = t;
-    $('relogio').textContent = t.toFixed(1).replace('.', ',') + ' s';
+    $('relogio').textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   }
 
   // usado pelo exportador de vídeo
@@ -65,7 +65,14 @@
   $('barra').oninput = (e) => { parar(); mostrar(+e.target.value); };
   $('cheia').onclick = () => $('palco').requestFullscreen();
   document.onkeydown = (e) => { if (e.code === 'Space') { e.preventDefault(); $('tocar').click(); } };
-  mostrar(9.6);
+  $('meu-audio').onchange = async (e) => {
+    if (!e.target.files[0]) return;
+    parar();
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    audio = await ctx.decodeAudioData(await e.target.files[0].arrayBuffer());
+    mostrar(0);
+  };
+  mostrar(5);
   t = 0;
   $('barra').value = 0;
 })();

@@ -26,11 +26,13 @@
   const TEMAS = {
     noite: { ceu: ['#140F3D', '#2F2276', '#6B3FA0', '#C46BB0'], nuvens: ['#8E62C4', '#B983DA', '#E3B5EE'] },
     viagem: { ceu: ['#0B1C4A', '#163E86', '#2476B5', '#6FD0D6'], nuvens: ['#4FA8C9', '#8AD3DF', '#CFF3F1'] },
+    rosa: { ceu: ['#3B3B8F', '#7568C4', '#BA9BE2', '#FFC2D9'], nuvens: ['#93BCF2', '#C4AEF0', '#FFC4DC'] },
     sono: { ceu: ['#0A0A2A', '#181A52', '#2D2F78', '#59509C'], nuvens: ['#3F3C85', '#5C56A6', '#8E85CC'] },
     danca: { ceu: ['#2A0F52', '#5B1F86', '#A8399A', '#FF8FA3'], nuvens: ['#C85AAE', '#F08CC0', '#FFC7DD'] },
   };
 
-  function cenario(t, tema = 'noite') {
+  function cenario(t, tema = 'noite', op = {}) {
+    const { planetas = true, chao = true } = op;
     const T = TEMAS[tema];
     const acaso = sorteio(7);
     let s = `<linearGradient id="ceu-${tema}" x1="0" y1="0" x2="0" y2="1">` +
@@ -57,9 +59,10 @@
     const bola = (x, y, r, g, anel) =>
       `<g transform="translate(${x} ${(y + Math.sin(t * 0.6 + x) * 7).toFixed(1)})" opacity=".8"><circle r="${r}" fill="url(#g-${g})"/>` +
       (anel ? `<ellipse rx="${r * 1.7}" ry="${r * 0.4}" transform="rotate(-18)" fill="none" stroke="#FFD1E3" stroke-width="7"/>` : '') + `</g>`;
-    if (tema !== 'danca') s += bola(300, 330, 46, 'urano', false) + bola(1650, 210, 58, 'venus', true) + bola(1745, 640, 28, 'netuno', false);
+    if (planetas && tema !== 'danca') s += bola(300, 330, 46, 'urano', false) + bola(1650, 210, 58, 'venus', true) + bola(1745, 640, 28, 'netuno', false);
 
     // chão de nuvens em duas profundidades
+    if (!chao) return s;
     const d1 = Math.sin(t * 0.25) * 24, d2 = Math.sin(t * 0.35 + 2) * 34;
     s += nuvem(160 + d1, 1010, 1.25, T.nuvens[0], 0.8) + nuvem(760 + d1, 1075, 1.1, T.nuvens[0], 0.8) +
       nuvem(1400 + d1, 1050, 1.2, T.nuvens[0], 0.8) + nuvem(1860 + d1, 990, 1.3, T.nuvens[0], 0.8);

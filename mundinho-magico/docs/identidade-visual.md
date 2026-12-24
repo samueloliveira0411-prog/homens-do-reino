@@ -27,7 +27,8 @@ Cada parte da música tem um céu próprio (violeta, turquesa, azul profundo, ro
 para a criança reconhecer a mudança.
 
 ## Tipografia
-Fredoka (arredondada, licença OFL em `assets/LICENCA-Fredoka.txt`). Pouco texto na tela.
+Fredoka (arredondada, licença OFL em `assets/LICENCA-Fredoka.txt`), só nas páginas de apoio.
+O vídeo não tem texto, legenda nem logotipo.
 
 ## Técnica
 Desenho vetorial SVG animado por JavaScript. O visual é **2,5D** (volume feito com

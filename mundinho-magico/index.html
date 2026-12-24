@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mundinho Mágico: demonstração</title>
+  <title>Mundinho Mágico</title>
   <link rel="stylesheet" href="assets/fonte.css">
   <link rel="stylesheet" href="src/pagina.css">
 </head>
@@ -17,17 +17,19 @@
     </div>
     <div class="controles">
       <button id="tocar">▶ Tocar</button>
-      <input id="barra" type="range" min="0" max="10" step="0.001" value="0" aria-label="Posição">
-      <output id="relogio">0,0 s</output>
-      <label><input id="repetir" type="checkbox" checked> Repetir</label>
+      <input id="barra" type="range" min="0" max="213" step="0.001" value="0" aria-label="Posição">
+      <output id="relogio">0:00</output>
+      <label><input id="repetir" type="checkbox"> Repetir</label>
       <button id="cheia">Tela cheia</button>
+      <label>Usar minha gravação <input id="meu-audio" type="file" accept="audio/*"></label>
     </div>
-    <nav><a href="fichas.html">Fichas dos personagens</a> · <a href="cenarios.html">Cenários da música</a></nav>
+    <nav><a href="fichas.html">Fichas dos personagens</a> · <a href="cenarios.html">As 16 cenas</a></nav>
   </main>
   <script src="src/personagens.js"></script>
   <script src="src/cenario.js"></script>
+  <script src="src/letra.js"></script>
   <script src="src/musica.js"></script>
-  <script src="src/demo.js"></script>
+  <script src="src/clipe.js"></script>
   <script src="src/player.js"></script>
 </body>
 </html>

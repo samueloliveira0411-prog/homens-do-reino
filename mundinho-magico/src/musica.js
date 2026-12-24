@@ -1,50 +1,91 @@
-/* Trilha PROVISÓRIA da demonstração: melodia original tipo "caixinha de música".
- * 96 BPM, 4 compassos = 10 s exatos. O mesmo código toca no navegador e gera
- * o áudio do MP4. Será trocada pela música definitiva. */
+/* Trilha instrumental PROVISÓRIA (original, "caixinha de música"): uma nota por
+ * sílaba da letra, para as bocas cantarem junto. O mesmo código toca no
+ * navegador e gera o áudio do MP4. */
 (function (raiz) {
   'use strict';
   const MM = (raiz.MM = raiz.MM || {});
+  if (!MM.letra && typeof require !== 'undefined') require('./letra.js');
 
-  const BPM = 96;
-  const TEMPO = 60 / BPM; // duração de uma batida
-  const DURACAO = 10;
+  const BPM = 80;
+  const TEMPO = 60 / BPM;
+  const COMPASSO = 4 * TEMPO; // 3 s
+  const DURACAO = 213;
 
-  const N = { C3: 130.81, F3: 174.61, G3: 196, C4: 261.63, E4: 329.63, G4: 392, A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5, E6: 1318.5, G6: 1568 };
+  const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
+  // graus da escala maior de dó (0 = dó5)
+  const grau = (g) => 72 + [0, 2, 4, 5, 7, 9, 11][((g % 7) + 7) % 7] + 12 * Math.floor(g / 7);
 
-  // [batida, nota, duração em batidas]
-  const MELODIA = [
-    [0, 'E5', 1], [1, 'G5', 1], [2, 'A5', 1], [3, 'G5', 1],
-    [4, 'E5', 1], [5, 'D5', 1], [6, 'C5', 2],
-    [8, 'D5', 1], [9, 'E5', 1], [10, 'G5', 1], [11, 'A5', 1],
-    [12, 'C6', 3],
-  ];
-  const BAIXO = [[0, 'C3', 4], [4, 'F3', 4], [8, 'G3', 4], [12, 'C3', 4]];
-  const ACORDE = [[0, 'C4'], [0, 'E4'], [0, 'G4'], [4, 'C4'], [4, 'A4'], [8, 'G4'], [8, 'D5'], [12, 'C4'], [12, 'E4'], [12, 'G4']];
-  const BRILHOS = [[12, 'C6'], [12.25, 'E6'], [12.5, 'G6'], [13, 'E6'], [13.5, 'G6']];
+  const ACORDES = { C: [48, 52, 55], F: [53, 57, 60], G: [55, 59, 62], Am: [57, 60, 64] };
+  const HARMONIA = ['C', 'F', 'G', 'C', 'C', 'Am', 'F', 'G'];
+  const CONTORNOS = {
+    intro: [[2, 4, 5, 4], [3, 5, 4, 2], [4, 5, 7, 5], [4, 2, 1, 0]],
+    verso: [[0, 2, 4, 2], [3, 2, 1, 2], [4, 4, 5, 4], [2, 1, 2, 4]],
+    pisca: [[0, 0, 4, 4], [5, 5, 4, 4], [3, 3, 2, 2], [1, 1, 0, 0]],
+    refrao: [[4, 4, 5, 7], [5, 4, 2, 4], [3, 3, 4, 5], [4, 2, 1, 0]],
+    foguete: [[0, 1, 2, 4], [2, 3, 4, 5], [4, 5, 7, 5], [4, 3, 2, 4]],
+    ninar: [[4, 2, 2, 1], [3, 1, 1, 0], [2, 3, 2, 1], [0, 1, 0, 0]],
+    planetas: [[0, 2, 4, 5], [4, 2, 3, 1], [2, 4, 5, 7], [5, 4, 2, 0]],
+    final: [[4, 2, 1, 0], [3, 2, 1, 1], [2, 1, 0, 1], [1, 0, 0, 0]],
+  };
+
+  // sílabas ≈ grupos de vogais (basta para o ritmo das bocas)
+  const silabas = (texto) => (texto.toLowerCase().match(/[aeiouáàâãéêíóôõú]+/g) || ['a']).length;
+
+  const NOTAS = []; // { t, dur, midi } da voz principal
+  let anterior = null, indice = 0;
+  for (const [comp, texto, dur, secao] of MM.letra) {
+    if (secao !== anterior) { indice = 0; anterior = secao; }
+    const inicio = comp * COMPASSO;
+    const total = dur * COMPASSO;
+    if (secao === 'contagem') {
+      [7, 5, 4, 2, 0].forEach((g, i) => NOTAS.push({ t: inicio + i * 0.55, dur: 0.45, midi: grau(g) }));
+    } else if (secao === 'shhh') {
+      [4, 2, 0].forEach((g, i) => NOTAS.push({ t: inicio + 1.5 + i * 1.1, dur: 1.2, midi: grau(g) }));
+    } else {
+      const n = silabas(texto);
+      const passo = (total * 0.94) / (n + 1);
+      const c = CONTORNOS[secao][indice % 4];
+      for (let i = 0; i < n; i++) {
+        const g = i === n - 1 ? c[3] : c[Math.floor((i * 4) / n)] + (i % 2 && secao !== 'ninar' && secao !== 'final' ? 1 : 0);
+        NOTAS.push({ t: inicio + i * passo, dur: i === n - 1 ? passo * 2 : passo, midi: grau(g) });
+      }
+    }
+    indice++;
+  }
+
+  const calmo = (t) => (t >= 126 && t < 150) || t >= 192;
 
   function sintetizar(taxa = 44100) {
     const buf = new Float32Array(Math.round(DURACAO * taxa));
-    const nota = (inicio, freq, dur, vol, ataque, queda, harm) => {
-      const i0 = Math.round(inicio * taxa);
-      const total = Math.round((dur + queda) * taxa);
+    const nota = (inicio, midi, dur, vol, ataque, queda, harm) => {
+      const i0 = Math.round(inicio * taxa), total = Math.round((dur + queda) * taxa);
+      const w = (2 * Math.PI * hz(midi)) / taxa, T = dur + queda;
       for (let i = 0; i < total && i0 + i < buf.length; i++) {
         const t = i / taxa;
-        const env = Math.min(1, t / ataque) * Math.exp((-t * 3) / (dur + queda)) * Math.min(1, (dur + queda - t) / 0.08);
         let v = 0;
-        harm.forEach((a, k) => { v += a * Math.sin(2 * Math.PI * freq * (k + 1) * t); });
-        buf[i0 + i] += v * env * vol;
+        for (let k = 0; k < harm.length; k++) v += harm[k] * Math.sin(w * i * (k + 1));
+        buf[i0 + i] += v * vol * Math.min(1, t / ataque) * Math.exp((-3 * t) / T) * Math.min(1, (T - t) / 0.08);
       }
     };
-    MELODIA.forEach(([b, n, d]) => nota(b * TEMPO, N[n], d * TEMPO, 0.26, 0.008, 0.7, [1, 0.25, 0.08, 0.04]));
-    BAIXO.forEach(([b, n, d]) => nota(b * TEMPO, N[n], d * TEMPO, 0.14, 0.09, 0.2, [1, 0.18]));
-    ACORDE.forEach(([b, n]) => nota(b * TEMPO, N[n], 4 * TEMPO, 0.045, 0.35, 0.2, [1]));
-    BRILHOS.forEach(([b, n]) => nota(b * TEMPO, N[n], 0.4 * TEMPO, 0.075, 0.005, 0.8, [1, 0.1]));
-    // fade final suave
-    const fade = Math.round(0.6 * taxa);
+
+    NOTAS.forEach((n) => nota(n.t, n.midi, n.dur, calmo(n.t) ? 0.17 : 0.22, 0.008, 0.6, [1, 0.25, 0.08]));
+
+    for (let c = 0; c * COMPASSO < DURACAO - 3; c++) {
+      const t = c * COMPASSO, a = ACORDES[HARMONIA[c % 8]];
+      a.forEach((m) => nota(t, m + 12, COMPASSO, calmo(t) ? 0.025 : 0.032, 0.3, 0.2, [1]));
+      nota(t, a[0] - 12, TEMPO * 2, 0.12, 0.05, 0.2, [1, 0.15]);
+      nota(t + 2 * TEMPO, a[2] - 12, TEMPO * 2, 0.09, 0.05, 0.2, [1, 0.15]);
+      if (!calmo(t)) [1, 3].forEach((b) => nota(t + b * TEMPO, a[1] + 24, 0.2, 0.035, 0.005, 0.25, [1, 0.3]));
+    }
+
+    // brilhinhos nos momentos mágicos
+    [29, 31, 33, 96, 171, 180].forEach((t) => [84, 88, 91, 96].forEach((m, i) => nota(t + i * 0.16, m, 0.3, 0.05, 0.005, 0.9, [1, 0.1])));
+
+    const fade = 4 * taxa;
     for (let i = 0; i < fade; i++) buf[buf.length - 1 - i] *= i / fade;
     return buf;
   }
 
-  MM.musica = { BPM, TEMPO, DURACAO, MELODIA, sintetizar };
+  MM.musica = { BPM, TEMPO, COMPASSO, DURACAO, NOTAS, sintetizar };
   if (typeof module !== 'undefined') module.exports = MM.musica;
 })(typeof window !== 'undefined' ? window : globalThis);

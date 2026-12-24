@@ -1,14 +1,23 @@
-# Roteiro e cenas (proposta)
+# Roteiro: letra e cenas
 
-A letra e a gravação definitiva de "Mundinho Mágico" ainda não foram enviadas.
-Os tempos abaixo são estimativas a 96 BPM (1 compasso = 2,5 s) e serão ajustados
-ao áudio final.
+80 BPM, 1 compasso = 3 s. Duração: 3:33. A letra completa, com o compasso de cada
+linha, está em `src/letra.js`.
 
-| Tempo | Parte | Cenário | Ação | Transição |
-| --- | --- | --- | --- | --- |
-| 0:00–0:10 | Abertura (**demo pronta**) | Noite violeta | Lili sobe, acorda, acena, salta e brilha; título | Brilho suave |
-| 0:10–0:35 | A estrelinha quer brilhar | Noite violeta | Lili tenta brilhar três vezes, cada vez mais forte | Foguetinho entra por baixo |
-| 0:35–1:00 | Passeio de foguete | Céu turquesa | Voo em curvas largas, Lili ao lado | Céu escurece devagar |
-| 1:00–1:25 | A lua vai dormir | Azul profundo | Luna boceja, coloca a touca, fecha os olhos | Planetas surgem um a um |
-| 1:25–1:55 | Oito planetas dançantes | Rosa-púrpura | Cada planeta entra com seu gesto, depois todos juntos | Todos se reúnem |
-| 1:55–2:05 | Final | Noite violeta | Turma acena; título | Escurece devagar |
+| Início | Cena | Trecho da letra |
+| --- | --- | --- |
+| 0:00 | 1. O universo mágico | Introdução |
+| 0:15 | 2. A estrelinha | Era uma vez uma estrelinha |
+| 0:27 | 3. Lili aprende a brilhar | (instrumental) |
+| 0:36 | 4. Pisca, pisca | Pisca, pisca, estrelinha |
+| 0:48 | 5. Vamos explorar o universo | Refrão |
+| 1:12 | 6. Conheça o Foguetinho | (instrumental) |
+| 1:18 | 7. A decolagem | Cinco, quatro... / Nosso foguete vai subir |
+| 1:30 | 8. O Sol sorridente | Passa pela estrela, passa pelo sol |
+| 1:36 | 9. A Terra dançante | Vê a Terra girando / Refrão |
+| 2:06 | 10. A lua com sono | A lua bocejou |
+| 2:18 | 11. Boa noite, lua | Boa noite, lua, pode sonhar |
+| 2:30 | 12. Mercúrio, Vênus, Terra e Marte | Mercúrio gira, Vênus também |
+| 2:39 | 13. Júpiter, Saturno, Urano e Netuno | Júpiter gira... Netuno dança |
+| 2:51 | 14. A grande dança | E todos giram / Refrão final |
+| 3:00 | 15. O final mágico | Pisca, pisca, estrela a brilhar |
+| 3:12 | 16. Bons sonhos | Final suave e "Shhh" |
