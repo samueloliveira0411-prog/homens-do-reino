@@ -1,0 +1,10 @@
+{
+  "name": "mundinho-magico",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "exportar": "node exportar/exportar.mjs",
+    "preparar": "playwright install chromium"
+  },
+  "dependencies": { "playwright": "^1.50.0" }
+}

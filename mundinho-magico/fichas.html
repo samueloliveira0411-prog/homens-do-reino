@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundinho Mágico: fichas dos personagens</title>
+  <link rel="stylesheet" href="assets/fonte.css">
+  <link rel="stylesheet" href="src/pagina.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+  <main>
+    <h1>Fichas dos personagens</h1>
+    <nav><a href="index.html">Demonstração</a> · <a href="cenarios.html">Cenários</a></nav>
+    <h2>Turma principal</h2>
+    <div class="fichas" id="principais"></div>
+    <h2>Planetinhas</h2>
+    <div class="fichas" id="planetas"></div>
+  </main>
+  <script src="src/personagens.js"></script>
+  <script>
+    document.getElementById('defs').innerHTML = MM.defs();
+    const desenho = (conteudo, caixa) => `<svg viewBox="${caixa}">${conteudo}</svg>`;
+    const cores = (lista) => lista.map((c) => `<span class="cor" style="background:${c}" title="${c}"></span>`).join('');
+    const linhas = (o) => Object.entries(o).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    const EXPRESSOES = { 'Feliz': {}, 'Cantando': { cantar: 0.9 }, 'Alegria': { feliz: 1, cantar: 0.6 }, 'Sono': { sono: 0.62, sorriso: 0.5 } };
+
+    const PRINCIPAIS = [
+      { nome: 'Lili', f: MM.lili, caixa: '-260 -260 520 520', paleta: MM.COR.lili.concat(MM.COR.olho[1], MM.COR.bochecha),
+        dados: { 'Quem é': 'Uma estrelinha que quer brilhar. Curiosa e carinhosa.', 'Forma': 'Estrela de cinco pontas arredondadas. As laterais são os braços e as de baixo, os pés.', 'Rosto': 'Olhos grandes azuis com dois brilhos, bochechas rosadas, sorriso doce.', 'Movimentos': 'Quica no ritmo, acena, encolhe e salta para brilhar.' } },
+      { nome: 'Foguetinho', f: MM.foguete, caixa: '-230 -240 460 540', paleta: MM.COR.foguete.concat(MM.COR.coral[1], '#FFD93D'),
+        dados: { 'Quem é': 'O amigo que leva a turma para passear.', 'Forma': 'Corpo gordinho azul-turquesa, bico e aletas coral, janela redonda onde fica o rosto.', 'Rosto': 'Olhos expressivos e sorriso simpático.', 'Movimentos': 'Flutua em curvas largas, inclina nas viradas, chama ondulando.' } },
+      { nome: 'Luna', f: MM.luna, caixa: '-260 -260 500 500', paleta: MM.COR.luna.concat('#8E7CE8'),
+        dados: { 'Quem é': 'A lua calma que canta a hora de dormir.', 'Forma': 'Crescente amarelo-claro; ganha touca lilás na cena do sono.', 'Rosto': 'Olhos grandes com cílios, expressão delicada.', 'Movimentos': 'Balança como berço, pisca devagar, fecha os olhos.' } },
+    ];
+    document.getElementById('principais').innerHTML = PRINCIPAIS.map((p) =>
+      `<article class="ficha">${desenho(p.f(), p.caixa)}<div><h2>${p.nome}</h2><dl>${linhas(p.dados)}<dt>Cores</dt><dd>${cores(p.paleta)}</dd></dl></div>` +
+      `<div class="expressoes">${Object.entries(EXPRESSOES).map(([nome, e]) => `<figure style="margin:0">${desenho(p.f(e), p.caixa)}<figcaption>${nome}</figcaption></figure>`).join('')}</div></article>`).join('');
+
+    document.getElementById('planetas').innerHTML = MM.PLANETAS.map((p) => {
+      const r = p.raio * 1.8;
+      const caixa = `${-r} ${-r} ${r * 2} ${r * 2}`;
+      return `<article class="ficha">${desenho(MM.planeta(p.id), caixa)}<div><h2>${p.nome}</h2><dl>${linhas({ 'Visual': p.traco, 'Na dança': p.gesto })}<dt>Cores</dt><dd>${cores(p.cores)}</dd></dl></div></article>`;
+    }).join('');
+  </script>
+</body>
+</html>

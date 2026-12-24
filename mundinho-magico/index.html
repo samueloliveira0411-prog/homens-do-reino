@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundinho Mágico: demonstração</title>
+  <link rel="stylesheet" href="assets/fonte.css">
+  <link rel="stylesheet" href="src/pagina.css">
+</head>
+<body>
+  <main>
+    <div id="palco">
+      <svg id="tela" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs id="defs"></defs>
+        <g id="quadro"></g>
+      </svg>
+    </div>
+    <div class="controles">
+      <button id="tocar">▶ Tocar</button>
+      <input id="barra" type="range" min="0" max="10" step="0.001" value="0" aria-label="Posição">
+      <output id="relogio">0,0 s</output>
+      <label><input id="repetir" type="checkbox" checked> Repetir</label>
+      <button id="cheia">Tela cheia</button>
+    </div>
+    <nav><a href="fichas.html">Fichas dos personagens</a> · <a href="cenarios.html">Cenários da música</a></nav>
+  </main>
+  <script src="src/personagens.js"></script>
+  <script src="src/cenario.js"></script>
+  <script src="src/musica.js"></script>
+  <script src="src/demo.js"></script>
+  <script src="src/player.js"></script>
+</body>
+</html>
