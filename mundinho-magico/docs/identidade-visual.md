@@ -28,7 +28,8 @@ para a criança reconhecer a mudança.
 
 ## Tipografia
 Fredoka (arredondada, licença OFL em `assets/LICENCA-Fredoka.txt`), só nas páginas de apoio.
-O vídeo não tem texto, legenda nem logotipo.
+No vídeo, o único texto são as legendas em estilo karaokê (branco, amarelo na palavra
+cantada). Não há logotipo.
 
 ## Técnica
 Desenho vetorial SVG animado por JavaScript. O visual é **2,5D** (volume feito com

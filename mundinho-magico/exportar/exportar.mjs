@@ -36,7 +36,8 @@ const navegador = await chromium.launch();
 const paginas = await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
   const pagina = await navegador.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   pagina.on('pageerror', (e) => { console.error(e); process.exit(1); });
-  await pagina.goto(pathToFileURL(path.join(raiz, 'index.html')).href + '?exportar');
+  await pagina.goto(pathToFileURL(path.join(raiz, 'index.html')).href + '?exportar' + (process.argv.includes('--sem-legenda') ? '&semlegenda' : ''));
+  await pagina.evaluate(() => document.fonts.load('700 68px Fredoka'));
   return pagina;
 }));
 

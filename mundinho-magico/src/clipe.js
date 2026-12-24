@@ -317,6 +317,7 @@
       // fusão suave: a cena anterior continua por baixo
       s = desenha(i - 1) + `<g opacity="${suave(x).toFixed(3)}">${desenha(i)}</g>`;
     } else s = desenha(i);
+    if (MM.legenda && !MM.semLegenda) s += MM.legenda(t);
     const escuro = Math.max(1 - fase(t, 0, 1.5), ir(t, DURACAO - 2.5, DURACAO));
     if (escuro > 0) s += `<rect width="1920" height="1080" fill="#0B0826" opacity="${escuro.toFixed(3)}"/>`;
     return s;

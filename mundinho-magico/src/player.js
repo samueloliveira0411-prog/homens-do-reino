@@ -17,6 +17,7 @@
   // usado pelo exportador de vídeo
   if (new URLSearchParams(location.search).has('exportar')) {
     document.body.classList.add('exportar');
+    MM.semLegenda = new URLSearchParams(location.search).has('semlegenda');
     window.irPara = mostrar;
     mostrar(0);
     return;

@@ -29,7 +29,8 @@ npm run preparar
 npm run exportar
 ```
 
-O vídeo fica em `saida/mundinho-magico.mp4`. Para usar outro áudio:
+O vídeo fica em `saida/mundinho-magico.mp4`, com legendas em estilo karaokê
+(para exportar sem elas: `npm run exportar -- --sem-legenda`). Para usar outro áudio:
 
 ```bash
 npm run exportar -- --audio minha-musica.mp3
