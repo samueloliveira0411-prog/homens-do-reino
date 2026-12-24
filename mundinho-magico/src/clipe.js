@@ -164,7 +164,13 @@
         const perto = sino(x, 960, 420);
         mundos += planeta(t, p.id, x, i % 2 ? 800 : 290, 1.35, { feliz: perto > 0.6 ? 1 : 0, bracoE: 0.4 + 0.4 * Math.sin(t * 8) * perto, giro: Math.sin(t * 6) * 10 * perto });
       });
-      return MM.cenario(t, 'viagem', { planetas: false, chao: false }) + mundos +
+      // as estrelinhas chegam para dançar quando os planetas vão embora
+      let estrelinhas = '';
+      [[330, 290], [620, 180], [1220, 200], [1560, 380], [1420, 740]].forEach(([x, y], i) => {
+        const chega = mola(fase(l, 19 + i * 0.3, 20.4 + i * 0.3));
+        if (chega > 0) estrelinhas += mini(t, i, x + vaivem(t, i) * 40, y - pulso(t + i * 0.1) * 30, 0.62 * chega);
+      });
+      return MM.cenario(t, 'viagem', { planetas: false, chao: false }) + mundos + estrelinhas +
         lili(t, 820 + Math.sin(l * 0.5) * 190, 545 + Math.sin(l * 0.9) * 90, 0.88, { giro: 10 + Math.sin(l * 0.9) * 8, bracoD: 0.35, bracoE: -0.1, brilho: 0.6 });
     }],
     // 6. Conheça o Foguetinho

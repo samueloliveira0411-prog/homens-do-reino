@@ -10,6 +10,14 @@
 - **Personagens:** sempre os mesmos desenhos (ver `identidade-visual.md`).
 - **Abertura e final:** Lili dá as boas-vindas no começo e todos dão tchau no fim.
 
+## Decisões do projeto (24/12/2026)
+- **Objetivo:** ensinar uma coisa simples por episódio, para ver junto com um adulto.
+- **Publicação:** YouTube; Instagram e TikTok só para alcançar os pais.
+- **Ritmo:** um episódio por semana.
+- **Música:** feita com o Claude (origem da voz cantada e direitos de uso a confirmar).
+- **Recursos:** gastar só o necessário para a música.
+- **Prazo:** publicar o episódio 1 após a correção.
+
 ## 2. Personagens e papéis
 | Personagem | Papel | Temas que combinam |
 | --- | --- | --- |
