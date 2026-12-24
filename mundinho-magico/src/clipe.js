@@ -3,7 +3,7 @@
 (function (raiz) {
   'use strict';
   const MM = raiz.MM;
-  const { TEMPO, DURACAO, NOTAS } = MM.musica;
+  const { TEMPO, DURACAO } = MM.musica;
   const TAU = Math.PI * 2;
 
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -19,14 +19,8 @@
   const pulso = (t) => Math.abs(Math.sin((Math.PI * t) / TEMPO));           // quica a cada batida
   const vaivem = (t, atraso = 0) => Math.sin((Math.PI * t) / TEMPO / 2 + atraso); // balanço de 2 batidas
   const piscar = (t, d = 0) => sino((t + d) % 4.3, 3.9, 0.09);
-  function canto(t) {
-    let v = 0;
-    for (const n of NOTAS) {
-      if (t < n.t || t > n.t + n.dur * 0.85) continue;
-      v = Math.max(v, Math.sin((Math.PI * (t - n.t)) / (n.dur * 0.85)) ** 0.6 * 0.85);
-    }
-    return v;
-  }
+  let boca = 0; // definida a cada quadro pela letra sincronizada
+  const canto = () => boca;
 
   /* ---------- peças ---------- */
   const em = (x, y, e, conteudo, giro = 0, ey = e) =>
@@ -308,17 +302,23 @@
   const TRANSICAO = 0.9;
   function desenharClipe(t) {
     t = lim(t, 0, DURACAO);
-    let i = CENAS.length - 1;
-    while (t < CENAS[i][0]) i--;
-    const desenha = (k) => CENAS[k][1](t - CENAS[k][0], t);
+    const mapa = MM.sincronia.cenas;
+    let i = mapa.length - 1;
+    while (t < mapa[i][0]) i--;
+    // converte o tempo do vídeo no tempo da coreografia daquela cena
+    const desenha = (k) => {
+      const [ini, de, ate] = mapa[k];
+      const fim = k + 1 < mapa.length ? mapa[k + 1][0] : DURACAO;
+      const l = ((t - ini) * (ate - de)) / (fim - ini);
+      return CENAS[k][1](l, de + l);
+    };
+    boca = MM.boca ? MM.boca(t) : 0;
     let s;
-    const x = i > 0 ? (t - CENAS[i][0]) / TRANSICAO : 1;
-    if (x < 1) {
-      // fusão suave: a cena anterior continua por baixo
-      s = desenha(i - 1) + `<g opacity="${suave(x).toFixed(3)}">${desenha(i)}</g>`;
-    } else s = desenha(i);
+    const x = i > 0 ? (t - mapa[i][0]) / TRANSICAO : 1;
+    // fusão suave: a cena anterior continua por baixo
+    s = x < 1 ? desenha(i - 1) + `<g opacity="${suave(x).toFixed(3)}">${desenha(i)}</g>` : desenha(i);
     if (MM.legenda && !MM.semLegenda) s += MM.legenda(t);
-    const escuro = Math.max(1 - fase(t, 0, 1.5), ir(t, DURACAO - 2.5, DURACAO));
+    const escuro = Math.max(1 - fase(t, 0, 1.5), ir(t, DURACAO - 1.5, DURACAO));
     if (escuro > 0) s += `<rect width="1920" height="1080" fill="#0B0826" opacity="${escuro.toFixed(3)}"/>`;
     return s;
   }

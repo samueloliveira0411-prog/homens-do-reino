@@ -3,17 +3,16 @@
 (function (raiz) {
   'use strict';
   const MM = raiz.MM;
-  const { COMPASSO } = MM.musica;
   const TAMANHO = 68, BASE = 1012, LIMITE = 44;
   const silabas = (p) => (p.toLowerCase().match(/[aeiouáàâãéêíóôõú]+/g) || ['a']).length;
   const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   // cada linha longa vira duas telas, para nunca cobrir os personagens
   const TRECHOS = [];
-  for (const [comp, texto, dur, secao] of MM.letra) {
-    let ini = comp * COMPASSO, canta = dur * COMPASSO * 0.94;
-    if (secao === 'contagem') canta = 2.75;
-    if (secao === 'shhh') { ini += 1.5; canta = 3.4; }
+  const { linhas, fim } = MM.sincronia;
+  for (const [n, [, texto]] of MM.letra.entries()) {
+    let ini = linhas[n];
+    const canta = ((n + 1 < linhas.length ? linhas[n + 1] : fim) - ini) * 0.92;
     const palavras = texto.split(' ');
     const total = palavras.reduce((s, p) => s + silabas(p), 0);
     let grupos = [palavras];
@@ -61,5 +60,14 @@
     return `<g transform="translate(960 ${BASE}) scale(${escala.toFixed(3)})">${s}${estrela}</g>`;
   }
 
+  // boca dos personagens: abre uma vez a cada sílaba cantada
+  MM.boca = (t) => {
+    for (const k of TRECHOS) {
+      for (const i of k.itens) {
+        if (t >= i.ini && t < i.fim) return 0.85 * Math.abs(Math.sin((Math.PI * silabas(i.p) * (t - i.ini)) / (i.fim - i.ini))) ** 0.6;
+      }
+    }
+    return 0;
+  };
   MM.legenda = legenda;
 })(window);

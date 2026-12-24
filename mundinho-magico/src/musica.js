@@ -9,7 +9,7 @@
   const BPM = 80;
   const TEMPO = 60 / BPM;
   const COMPASSO = 4 * TEMPO; // 3 s
-  const DURACAO = 213;
+  const DURACAO = 214;
 
   const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
   // graus da escala maior de dó (0 = dó5)

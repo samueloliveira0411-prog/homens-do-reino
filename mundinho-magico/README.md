@@ -43,6 +43,7 @@ npm run exportar -- --audio minha-musica.mp3
 | `src/cenario.js` | Céu, estrelas e nuvens |
 | `src/letra.js` | Letra e compasso de cada linha |
 | `src/clipe.js` | As 16 cenas |
+| `src/sincronia.js` | Tempos das cenas e das legendas na gravação cantada |
 | `src/musica.js` | Trilha provisória (original, gerada por código) |
 | `src/player.js` | Botões, som e sincronia |
 | `exportar/exportar.mjs` | Gera o MP4 |

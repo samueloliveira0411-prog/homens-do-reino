@@ -19,6 +19,7 @@
   <script src="src/cenario.js"></script>
   <script src="src/letra.js"></script>
   <script src="src/musica.js"></script>
+  <script src="src/sincronia.js"></script>
   <script src="src/clipe.js"></script>
   <script>
     document.getElementById('defs').innerHTML = MM.defs();
@@ -26,7 +27,7 @@
       'A decolagem', 'O Sol sorridente', 'A Terra dançante', 'A lua com sono', 'Boa noite, lua', 'Mercúrio, Vênus, Terra e Marte',
       'Júpiter, Saturno, Urano e Netuno', 'A grande dança dos planetas', 'O final mágico', 'Bons sonhos'];
     const QUADRO = [7, 6, 6.2, 6, 8, 4, 6, 6, 8, 2, 8, 8, 11, 7, 6, 14];
-    document.getElementById('cenas').innerHTML = MM.CENAS.map(([ini], i) =>
+    document.getElementById('cenas').innerHTML = MM.sincronia.cenas.map(([ini], i) =>
       `<section class="cena"><h2>${i + 1}. ${NOMES[i]} <small>${Math.floor(ini / 60)}:${String(ini % 60).padStart(2, '0')}</small></h2>` +
       `<div class="tela"><svg viewBox="0 0 1920 1080">${MM.desenharClipe(ini + QUADRO[i])}</svg></div></section>`).join('');
   </script>
